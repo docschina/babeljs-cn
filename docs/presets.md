@@ -18,7 +18,7 @@ Babel 预设可以作为 Babel 插件和配置 [选项](options.md) 的共享集
 
 如果你没有直接使用 Babel，那么你正在使用的框架可能有自己的配置供您使用或扩展。[npm 上](https://www.npmjs.com/search?q=babel-preset) 提供了许多其他社区维护的预设！
 
-[Next.js](https://nextjs.org/docs/advanced-features/customizing-babel-config) | [Nuxt.js](https://nuxtjs.org/docs/2.x/configuration-glossary/configuration-build#babel) | [Parcel](https://en.parceljs.org/javascript.html#babel) | [Jest](https://jestjs.io/docs/getting-started#using-babel) | [Gatsby](https://www.gatsbyjs.com/docs/how-to/custom-configuration/babel)
+[Next.js](https://nextjs.org/docs/pages/guides/babel) | [Nuxt.js](https://nuxtjs.org/docs/2.x/configuration-glossary/configuration-build#babel) | [Parcel](https://parceljs.org/languages/javascript/#babel) | [Jest](https://jestjs.io/docs/getting-started#using-babel) | [Gatsby](https://www.gatsbyjs.com/docs/how-to/custom-configuration/babel)
 
 <div id="preset-paths"></div>
 
