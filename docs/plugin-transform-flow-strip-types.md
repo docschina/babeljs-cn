@@ -85,15 +85,16 @@ annotations found in files without the directive.
 
 ### `allowDeclareFields`
 
-`boolean`, defaults to `false`
+<details>
+  <summary>History</summary>
 
-Added in: `v7.9.0`
+| Version | Changes |
+| --- | --- |
+| `v8.0.0` | Removed, it's now always enabled |
+| `v7.9.0` | Added |
+</details>
 
-:::note
-This will be enabled by default in Babel 8
-:::
-
-When enabled, type-only class fields are only removed if they are prefixed with the `declare` modifier:
+This option has been removed in Babel 8, where it's always enabled: type-only class fields are only removed if they are prefixed with the `declare` modifier:
 
 ```js title="JavaScript"
 class A {
@@ -103,5 +104,5 @@ class A {
 ```
 
 :::tip
-You can read more about configuring plugin options [here](https://babeljs.io/docs/en/plugins#plugin-options)
+You can read more about configuring plugin options [here](./plugins.md#plugin-options)
 :::

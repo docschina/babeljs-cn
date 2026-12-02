@@ -1,7 +1,3 @@
-function bool(value) {
-  return value && value !== "false" && value !== "0";
-}
-
 module.exports = {
   docs: [
     {
@@ -12,7 +8,8 @@ module.exports = {
         "usage",
         "configuration",
         "learn",
-        bool(process.env.BABEL_8_BREAKING) ? "v8-migration" : "v7-migration",
+        "v8-migration",
+        "v8-migration-api",
       ],
     },
     {
@@ -44,6 +41,20 @@ module.exports = {
           items: [
             {
               type: "category",
+              label: "ES2026",
+              items: ["babel-plugin-transform-explicit-resource-management"],
+            },
+            {
+              type: "category",
+              label: "ES2025",
+              items: [
+                "babel-plugin-transform-duplicate-named-capturing-groups-regex",
+                "babel-plugin-transform-json-modules",
+                "babel-plugin-transform-regexp-modifiers",
+              ],
+            },
+            {
+              type: "category",
               label: "ES2024",
               items: ["babel-plugin-transform-unicode-sets-regex"],
             },
@@ -55,7 +66,6 @@ module.exports = {
                 "babel-plugin-transform-class-static-block",
                 "babel-plugin-transform-private-methods",
                 "babel-plugin-transform-private-property-in-object",
-                "babel-plugin-syntax-top-level-await",
               ],
             },
             {
@@ -70,13 +80,10 @@ module.exports = {
               type: "category",
               label: "ES2020",
               items: [
-                "babel-plugin-proposal-dynamic-import",
+                "babel-plugin-transform-dynamic-import",
                 "babel-plugin-transform-export-namespace-from",
                 "babel-plugin-transform-nullish-coalescing-operator",
                 "babel-plugin-transform-optional-chaining",
-                "babel-plugin-syntax-bigint",
-                "babel-plugin-syntax-dynamic-import",
-                "babel-plugin-syntax-import-meta",
               ],
             },
             {
@@ -136,11 +143,6 @@ module.exports = {
             },
             {
               type: "category",
-              label: "ES5",
-              items: ["babel-plugin-transform-property-mutators"],
-            },
-            {
-              type: "category",
               label: "ES3",
               items: [
                 "babel-plugin-transform-member-expression-literals",
@@ -152,6 +154,8 @@ module.exports = {
               type: "category",
               label: "Bugfix",
               items: [
+                "babel-plugin-bugfix-firefox-class-in-computed-class-key",
+                "babel-plugin-bugfix-safari-class-field-initializer-scope",
                 "babel-plugin-bugfix-safari-id-destructuring-collision-in-function-expression",
                 "babel-plugin-bugfix-v8-spread-parameters-in-optional-chaining",
               ],
@@ -200,7 +204,8 @@ module.exports = {
       label: "Integration Packages",
       items: [
         "babel-cli",
-        "babel-polyfill",
+        "babel-eslint-parser",
+        "babel-eslint-plugin",
         "babel-plugin-transform-runtime",
         "babel-register",
         "babel-standalone",
@@ -213,6 +218,7 @@ module.exports = {
         "babel-parser",
         "babel-core",
         "babel-generator",
+        "babel-compat-data",
         "babel-code-frame",
         "babel-runtime",
         "babel-template",
@@ -227,7 +233,6 @@ module.exports = {
         "babel-helper-compilation-targets",
         "babel-helper-module-imports",
         "babel-helper-validator-identifier",
-        "babel-helper-environment-visitor",
       ],
     },
   ],
@@ -241,30 +246,26 @@ module.exports = {
     "TC39 Proposals": {
       "Stage 3": [
         "babel-plugin-proposal-decorators",
-        "babel-plugin-proposal-duplicate-named-capturing-groups-regex",
-        "babel-plugin-proposal-explicit-resource-management",
+        "babel-plugin-proposal-import-defer",
         "babel-plugin-proposal-import-wasm-source",
-        "babel-plugin-proposal-json-modules",
-        "babel-plugin-proposal-regexp-modifiers",
-        "babel-plugin-syntax-import-attributes",
+        "babel-plugin-proposal-text-modules",
       ],
       "Early stages": [
         "babel-plugin-proposal-async-do-expressions",
+        "babel-plugin-proposal-bytes-modules",
         "babel-plugin-proposal-destructuring-private",
+        "babel-plugin-proposal-discard-binding",
         "babel-plugin-proposal-do-expressions",
         "babel-plugin-proposal-export-default-from",
+        "babel-plugin-proposal-filtered-namespaces",
         "babel-plugin-proposal-function-bind",
         "babel-plugin-proposal-function-sent",
-        "babel-plugin-proposal-import-defer",
         "babel-plugin-proposal-optional-chaining-assign",
         "babel-plugin-proposal-partial-application",
         "babel-plugin-proposal-pipeline-operator",
-        "babel-plugin-proposal-record-and-tuple",
         "babel-plugin-proposal-throw-expressions",
+        "babel-plugin-syntax-module-blocks",
       ],
     },
-    "Web Compatibility": [
-      "babel-plugin-proposal-import-attributes-to-assertions",
-    ],
   },
 };

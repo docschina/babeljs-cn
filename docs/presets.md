@@ -18,7 +18,7 @@ Babel 预设可以作为 Babel 插件和配置 [选项](options.md) 的共享集
 
 如果你没有直接使用 Babel，那么你正在使用的框架可能有自己的配置供您使用或扩展。[npm 上](https://www.npmjs.com/search?q=babel-preset) 提供了许多其他社区维护的预设！
 
-[Next.js](https://nextjs.org/docs/advanced-features/customizing-babel-config) | [Nuxt.js](https://nuxtjs.org/docs/2.x/configuration-glossary/configuration-build#babel) | [Parcel](https://en.parceljs.org/javascript.html#babel) | [Jest](https://jestjs.io/docs/getting-started#using-babel) | [Gatsby](https://www.gatsbyjs.com/docs/how-to/custom-configuration/babel)
+[Next.js](https://nextjs.org/docs/pages/guides/babel) | [Nuxt.js](https://nuxtjs.org/docs/2.x/configuration-glossary/configuration-build#babel) | [Parcel](https://parceljs.org/languages/javascript/#babel) | [Jest](https://jestjs.io/docs/getting-started#using-babel) | [Gatsby](https://www.gatsbyjs.com/docs/how-to/custom-configuration/babel)
 
 <div id="preset-paths"></div>
 
@@ -52,11 +52,19 @@ stage-x 预设中的任何转换都是对一部分未经批准作为 JavaScript 
 
 [TC39](https://github.com/tc39) 将提案分为以下几个阶段：
 
+<<<<<<< HEAD
 - [Stage 0](preset-stage-0.md) - 稻草人：只是一个想法，可能是 Babel 插件。
 - [Stage 1](preset-stage-1.md) - 提案：这值得努力。
 - [Stage 2](preset-stage-2.md) - 草案：初始规范。
 - [Stage 3](preset-stage-3.md) - 候选：完整的规范和初始的浏览器实现。
 - Stage 4 - 完成：将被添加到下一个年度发行版中。
+=======
+- Stage 0 - Strawman: just an idea, possible Babel plugin.
+- Stage 1 - Proposal: this is worth working on.
+- Stage 2 - Draft: initial spec.
+- Stage 3 - Candidate: complete spec and initial browser implementations.
+- Stage 4 - Finished: will be added to the next yearly release.
+>>>>>>> fadc1a07c6777a5f29cc5e6969308ae6e155c7f2
 
 有关更多信息，请务必查阅 [当前的 TC39 提案](https://github.com/tc39/proposals) 及其 [流程文档](https://tc39.github.io/process-document)。
 
