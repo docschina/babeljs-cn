@@ -31,7 +31,7 @@ System.register([], function(_export, _context) {
 });
 ```
 
-For dynamic import support (`import('./lazy.js').then(m => ...)`), enable the [@babel/plugin-syntax-dynamic-import](plugin-syntax-dynamic-import.md) plugin before this one.
+For dynamic import support (`import('./lazy.js').then(m => ...)`), enable the [@babel/plugin-transform-dynamic-import](plugin-transform-dynamic-import.md) plugin. If you are using `@babel/preset-env`, it is already included.
 
 ## Installation
 
@@ -82,6 +82,14 @@ require("@babel/core").transformSync("code", {
 ```
 
 ## Options
+
+### `allowTopLevelThis`
+
+`boolean`, defaults to `false`.
+
+Added in: `v7.8.0`
+
+When this option is `true`, Babel will transform top level `this` (always `undefined` in ES Modules) to `void 0`.
 
 ### `moduleIds`
 

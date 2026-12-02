@@ -3,7 +3,7 @@ id: babel-preset-env
 title: "@babel/preset-env"
 ---
 
-`@babel/preset-env` is a smart preset that allows you to use the latest JavaScript without needing to micromanage which syntax transforms (and optionally, browser polyfills) are needed by your target environment(s). This both makes your life easier and JavaScript bundles smaller!
+`@babel/preset-env` is a smart preset that allows you to use the latest JavaScript without needing to micromanage which syntax transforms are needed by your target environment(s). This both makes your life easier and JavaScript bundles smaller!
 
 - [Install](#install)
 - [How Does it Work?](#how-does-it-work)
@@ -20,7 +20,7 @@ npm install --save-dev @babel/preset-env
 
 `@babel/preset-env` would not be possible if not for a number of awesome open-source projects, like [`browserslist`](https://github.com/browserslist/browserslist), [`compat-table`](https://github.com/kangax/compat-table), and [`electron-to-chromium`](https://github.com/Kilian/electron-to-chromium).
 
-We leverage these data sources to maintain [mappings of which version](https://github.com/babel/babel/blob/main/packages/babel-compat-data/data/plugins.json) of our supported target environments gained support of a JavaScript syntax or browser feature, as well as a mapping of those syntaxes and features to Babel transform plugins and core-js polyfills.
+We leverage these data sources to maintain [mappings of which version](https://github.com/babel/babel/blob/main/packages/babel-compat-data/data/plugins.json) of our supported target environments gained support of a JavaScript syntax or browser feature, as well as a mapping of those syntaxes and features to Babel transform plugins.
 
 :::note
 `@babel/preset-env` won't include any JavaScript syntax proposals less than Stage 3 because at that stage in the TC39 process, it wouldn't be implemented by any browsers anyway. Those would need to be included manually. The `shippedProposals` option will include Stage 3 proposals that some browsers have already implemented.
@@ -38,19 +38,11 @@ By default `@babel/preset-env` will use [browserslist config sources](https://gi
 If you are relying on browserslist's defaults query (either explicitly or by having no browserslist config), you will want to check out the [No targets](options.md#no-targets) section for information on preset-env's behavior.
 :::
 
-For example, to only include polyfills and code transforms needed for users whose browsers have >0.25% market share (ignoring browsers without security updates like IE 10 and BlackBerry):
+For example, to only include code transforms needed for users whose browsers have >0.25% market share (ignoring browsers without security updates like IE 10 and BlackBerry):
 
 ```json title="babel.config.json"
 {
-  "presets": [
-    [
-      "@babel/preset-env",
-      {
-        "useBuiltIns": "entry",
-        "corejs": "3.22"
-      }
-    ]
-  ]
+  "presets": ["@babel/preset-env"]
 }
 ```
 
@@ -78,69 +70,44 @@ For more information on setting options for a preset, refer to the [preset optio
 
 `string | Array<string> | { [string]: string }`, defaults to the top-level `targets` option if no browserslist-related option is specified in `@babel/preset-env`'s docs, otherwise to `{}`.
 
+<details>
+  <summary>History</summary>
+
+| Version | Changes |
+| --- | --- |
+| `v7.13.0` | Defaults to the top-level `targets` option |
+</details>
+
 For usage, refer to the [`targets` option](options.md#targets) documentation.
 
 ### `bugfixes`
 
-:::babel8
+<details>
+  <summary>History</summary>
 
-`boolean`, defaults to `true`.
+| Version | Changes |
+| --- | --- |
+| `v8.0.0` | Removed, bugfix plugins are always enabled |
+| `v7.9.0` | Added |
+</details>
 
-:::
-
-:::babel7
-
-`boolean`, defaults to `false`.
-
-:::
-
-Added in: `v7.9.0`
-
-::::babel7
-
-:::note
-This option will be enabled by default in Babel 8.
-:::
-
-::::
-
-By default, `@babel/preset-env` (and Babel plugins in general) grouped ECMAScript syntax features into collections of closely related smaller features. These groups can be large and include a lot of edge cases, for example "function arguments" includes destructured, default and rest parameters. From this grouping information, Babel enables or disables each group based on the browser support target you specify to `@babel/preset-env`’s `targets` option.
-
-When this option is enabled, `@babel/preset-env` tries to compile the broken syntax to the closest _non-broken modern syntax_ supported by your target browsers. Depending on your `targets` and on how many modern syntax you are using, this can lead to a significant size reduction in the compiled app. This option merges the features of [`@babel/preset-modules`](https://github.com/babel/preset-modules) without having to use another preset.
-
-::::babel8
+This option has been removed in Babel 8. `@babel/preset-env` will always compile the broken syntax to the closest _non-broken modern syntax_ supported by your target browsers.
 
 ### `loose`, `spec`
+
+<details>
+  <summary>History</summary>
+
+| Version | Changes |
+| --- | --- |
+| `v8.0.0` | Removed |
+</details>
 
 :::danger
 These options have been removed in Babel 8. Consider migrating to the top level [`assumptions`](assumptions.md), available since Babel 7.13. See ["Migrating from `@babel/preset-env`'s `"loose"` and `"spec"` modes"](assumptions.md#migrating-from-babelpreset-envs-loose-and-spec-modes) for the equivalent assumptions-based configuration, ready to be copied and pasted as a starting point.
 :::
 
-::::
 
-::::babel7
-
-### `spec`
-
-`boolean`, defaults to `false`.
-
-Enable more spec compliant, but potentially slower, transformations for any plugins in this preset that support them.
-
-:::caution
-This option has been deprecated and will be removed in Babel 8. Consider migrating to the top level [`assumptions`](assumptions.md) available since Babel 7.13. See ["Migrating from `@babel/preset-env`'s `"loose"` and `"spec"` modes"](assumptions.md#migrating-from-babelpreset-envs-loose-and-spec-modes) for the equivalent assumptions-based configuration, ready to be copied and pasted as a starting point.
-:::
-
-### `loose`
-
-`boolean`, defaults to `false`.
-
-Enable ["loose" transformations](http://2ality.com/2015/12/babel6-loose-mode.html) for any plugins in this preset that allow them.
-
-:::caution
-This option has been deprecated and will be removed in Babel 8. Consider migrating to the top level [`assumptions`](assumptions.md) available since Babel 7.13. See ["Migrating from `@babel/preset-env`'s `"loose"` and `"spec"` modes"](assumptions.md#migrating-from-babelpreset-envs-loose-and-spec-modes) for the equivalent assumptions-based configuration, ready to be copied and pasted as a starting point.
-:::
-
-::::
 
 ### `modules`
 
@@ -152,13 +119,23 @@ Setting this to `false` will preserve ES modules. Use this only if you intend to
 
 #### `modules: "auto"`
 
+<details>
+  <summary>History</summary>
+
+| Version | Changes |
+| --- | --- |
+| `v8.0.0` | Assumes ES modules support unless the caller specifies otherwise |
+</details>
+
 By default `@babel/preset-env` uses [`caller`](options.md#caller) data to determine whether ES modules and module features (e.g. `import()`) should be transformed. Generally `caller` data will be specified in the bundler plugins (e.g. `babel-loader`, `@rollup/plugin-babel`) and thus it is not recommended to pass `caller` data yourself -- The passed `caller` may overwrite the one from bundler plugins and in the future you may get suboptimal results if bundlers supports new module features.
+
+Unless the caller specifies otherwise, Babel will assume that it does support ES modules syntax including `import`, `import()` and `import * as ns`.
 
 ### `debug`
 
 `boolean`, defaults to `false`.
 
-Outputs to `console.log` the polyfills and transform plugins enabled by `preset-env` and, if applicable, which one of your targets that needed it.
+Outputs to `console.log` the transform plugins enabled by `preset-env` and, if applicable, which one of your targets that needed it.
 
 ### `include`
 
@@ -169,6 +146,7 @@ Outputs to `console.log` the polyfills and transform plugins enabled by `preset-
 
 | Version | Changes |
 | --- | --- |
+| `v8.0.1` | Removed support for `core-js` polyfills |
 | `v7.4.0` | Support injecting `core-js@3` polyfills |
 </details>
 
@@ -176,33 +154,19 @@ An array of plugins to always include.
 
 Valid options include any:
 
-:::babel7
 
-- [Babel plugins](https://github.com/babel/babel/blob/main/packages/babel-compat-data/scripts/data/plugin-features.js) - both full and shorthand names are supported, for example the following are functionally equivalent:
-  * `@babel/plugin-transform-spread`
-  * `@babel/transform-spread`
-  * `babel-transform-spread`
-  * `transform-spread`
-- Built-ins (both for [core-js@2](https://github.com/babel/babel/blob/master/packages/babel-preset-env/src/polyfills/corejs2/built-in-definitions.js) and [core-js@3](https://github.com/babel/babel/blob/master/packages/babel-preset-env/src/polyfills/corejs3/built-in-definitions.js), such as `es.map`, `es.set`, or `es.object.assign`.
 
-:::
-
-:::babel8
-
-- [Babel plugins](https://github.com/babel/babel/blob/main/packages/babel-compat-data/scripts/data/plugin-features.js) - both full and shorthand names are supported, for example the following are functionally equivalent:
+- [Babel plugins](https://github.com/babel/babel/blob/main/packages/babel-preset-env/src/available-plugins.ts) - both full and shorthand names are supported, for example the following are functionally equivalent:
   * `@babel/plugin-transform-optional-chaining`
   * `@babel/transform-optional-chaining`
   * `transform-optional-chaining`
-- [core-js@3](https://github.com/babel/babel/blob/master/packages/babel-preset-env/src/polyfills/corejs3/built-in-definitions.js) polyfills, such as `es.map`, `es.set`, or `es.object.assign`.
-
-:::
 
 Plugin names can be fully or partially specified (or using `RegExp`).
 
 Acceptable inputs:
 
-- Full name (`string`): `"es.math.sign"`
-- Partial name (`string`): `"es.math.*"` (resolves to all plugins with `es.math` prefix)
+- Full name (`string`): `"transform-optional-chaining"`
+- Partial name (`string`): `"transform-modules-.*"` (resolves to all plugins with `transform-modules-` prefix)
 - `RegExp` Object: `/^transform-.*$/` or `new RegExp("^transform-modules-.*")`
 
 Note that the above `.` is the `RegExp` equivalent to match any character, and not the actual `'.'` character. Also note that to match any character `.*` is used in `RegExp` as opposed to `*` in `glob` format.
@@ -212,7 +176,7 @@ This option is useful if there is a bug in a native implementation, or a combina
 For example, Node 4 supports native classes but not spread. If `super` is used with a spread argument, then the `@babel/plugin-transform-classes` transform needs to be `include`d, as it is not possible to transpile a spread with `super` otherwise.
 
 :::note
-The `include` and `exclude` options _only_ work with the [plugins included with this preset](https://github.com/babel/babel/blob/main/packages/babel-compat-data/scripts/data/plugin-features.js); so, for example, including `@babel/plugin-proposal-do-expressions` or excluding `@babel/plugin-proposal-function-bind` will throw errors. To use a plugin _not_ included with this preset, add them to your ["plugins"](options.md#plugins) directly.
+The `include` and `exclude` options _only_ work with the [plugins included with this preset](https://github.com/babel/babel/blob/main/packages/babel-preset-env/src/available-plugins.ts); so, for example, including `@babel/plugin-proposal-do-expressions` or excluding `@babel/plugin-proposal-function-bind` will throw errors. To use a plugin _not_ included with this preset, add them to your ["plugins"](options.md#plugins) directly.
 :::
 
 ### `exclude`
@@ -225,175 +189,44 @@ The possible options are the same as the `include` option.
 
 This option is useful for excluding a transform like `@babel/plugin-transform-regenerator`, for example if you are using another plugin like [fast-async](https://github.com/MatAtBread/fast-async) instead of [Babel's async-to-gen](plugin-transform-async-generator-functions.md).
 
-### `useBuiltIns`
-
-`"usage"` | `"entry"` | `false`, defaults to `false`.
-
-This option configures how `@babel/preset-env` handles polyfills.
-
-When either the `usage` or `entry` options are used, `@babel/preset-env` will add direct references to `core-js` modules as bare imports (or requires). This means `core-js` will be resolved relative to the file itself and needs to be accessible.
-
-:::babel7
-
-Since `@babel/polyfill` was deprecated in 7.4.0, we recommend directly adding `core-js` and setting the version via the [`corejs`](#corejs) option.
-
-```shell npm2yarn
-npm install core-js@3 --save
-
-# or
-
-npm install core-js@2 --save
-```
-
-:::
-
-:::babel8
-
-When auto-injecting polyfills using `@babel/preset-env`, you must add `core-js` to your dependencies:
-
-```shell npm2yarn
-npm install core-js
-```
-
-:::
-
-#### `useBuiltIns: 'entry'`
+### `useBuiltIns`, `corejs`
 
 <details>
   <summary>History</summary>
 
 | Version | Changes |
 | --- | --- |
-| `v7.4.0` | It replaces `"core-js/stable"` and `"regenerator-runtime/runtime"` entry imports |
-| `v7.0.0` | It replaces `"@babel/polyfill"` entry imports |
+| `v8.0.1` | Removed |
+| `v7.4.0` | Added `corejs`. `useBuiltIns: "entry"` replaces `"core-js/stable"` and `"regenerator-runtime/runtime"` entry imports |
+| `v7.0.0` | `useBuiltIns: "entry"` replaces `"@babel/polyfill"` entry imports |
 </details>
 
-::::tip
-Only use `import "core-js";` once in your whole app.
+:::danger
 
-:::babel7
-If you are using `@babel/polyfill`, it already includes `core-js`: importing it twice will throw an error.
-:::
-
-Multiple imports or requires of those packages might cause global collisions and other issues that are hard to trace.
-We recommend creating a single entry file that only contains the `import` statements.
-::::
-
-This option enables a new plugin that replaces the `import "core-js/stable";` and `require("core-js");` statements with individual imports to different `core-js` entry points based on environment.
-
-**In**
-
-```js title="JavaScript"
-import "core-js";
-```
-
-**Out (different based on environment)**
-
-```js title="JavaScript"
-import "core-js/modules/es.string.pad-start";
-import "core-js/modules/es.string.pad-end";
-```
-
-Importing `"core-js"` loads polyfills for every possible ECMAScript feature: what if you know that you only need some of them? When using `core-js@3`, `@babel/preset-env` is able to optimize every single `core-js` entrypoint and their combinations. For example, you might want to only polyfill array methods and new `Math` proposals:
-
-**In**
-
-```js title="JavaScript"
-import "core-js/es/array";
-import "core-js/proposals/math-extensions";
-```
-
-**Out (different based on environment)**
-
-```js title="JavaScript"
-import "core-js/modules/es.array.unscopables.flat";
-import "core-js/modules/es.array.unscopables.flat-map";
-import "core-js/modules/esnext.math.clamp";
-import "core-js/modules/esnext.math.deg-per-rad";
-import "core-js/modules/esnext.math.degrees";
-import "core-js/modules/esnext.math.fscale";
-import "core-js/modules/esnext.math.rad-per-deg";
-import "core-js/modules/esnext.math.radians";
-import "core-js/modules/esnext.math.scale";
-```
-
-You can read [core-js](https://github.com/zloirock/core-js)'s documentation for more information about the different entry points.
-
-::::babel7
-
-:::note
-When using `core-js@2` (either explicitly using the [`corejs: "2"`](#corejs) option or implicitly), `@babel/preset-env` will also transform imports and requires of `@babel/polyfill`.
-This behavior is deprecated because it isn't possible to use `@babel/polyfill` with different `core-js` versions.
-:::
-
-::::
-
-#### `useBuiltIns: 'usage'`
-
-Adds specific imports for polyfills when they are used in each file. We take advantage of the fact that a bundler will load the same polyfill only once.
-
-**In**
-
-```js title="a.js"
-var a = new Promise();
-```
-
-```js title="b.js"
-var b = new Map();
-```
-
-**Out (if environment doesn't support it)**
-
-```js title="a.js"
-import "core-js/modules/es.promise";
-var a = new Promise();
-```
-
-```js title="b.js"
-import "core-js/modules/es.map";
-var b = new Map();
-```
-
-**Out (if environment supports it)**
-
-```js title="a.js"
-var a = new Promise();
-```
-
-```js title="b.js"
-var b = new Map();
-```
-
-#### `useBuiltIns: false`
-
-Don't add polyfills automatically per file, and don't transform `import "core-js"` or `import "@babel/polyfill"` to individual polyfills.
-
-### `corejs`
-
-Added in: `v7.4.0`
-
-:::babel7
-
-`string` or `{ version: string, proposals: boolean }`, defaults to `"2.0"`. The `version` string can be any supported `core-js` versions. For example, `"3.33"` or `"2.0"`.
-
-This option only has an effect when used alongside `useBuiltIns: usage` or `useBuiltIns: entry`, and ensures `@babel/preset-env` injects the polyfills supported by your `core-js` version. It is recommended to specify the minor version otherwise `"3"` will be interpreted as `"3.0"` which may not include polyfills for the latest features.
+These options have been removed in Babel 8. To inject polyfills, you can use [`babel-plugin-polyfill-corejs3`](https://github.com/babel/babel-polyfills/blob/main/packages/babel-plugin-polyfill-corejs3/README.md) directly.
 
 :::
 
-:::babel8
+The `babel-plugin-polyfill-corejs3` options map to the removed ones as follows:
 
-`string` or `{ version: string, proposals: boolean }`, defaults to `"3.0"`. The `version` string can be any supported `core-js` versions with a minor version. For example, `"3.33"`.
+| `@babel/preset-env` (Babel 7) | `babel-plugin-polyfill-corejs3` |
+| --- | --- |
+| `useBuiltIns: "usage"` | `method: "usage-global"` |
+| `useBuiltIns: "entry"` | `method: "entry-global"` |
+| `corejs: "3.42"` | `version: "3.42"` |
+| `corejs: { version: "3.42", proposals: true }` | `version: "3.42", proposals: true` |
 
-This option only has an effect when used alongside `useBuiltIns: usage` or `useBuiltIns: entry`, and ensures `@babel/preset-env` injects the polyfills supported by your `core-js` version.
-
-:::
-
-By default, only polyfills for stable ECMAScript features are injected: if you want to polyfill proposals, you have three different options:
-
-- when using `useBuiltIns: "entry"`, you can directly import a [proposal polyfill](https://github.com/zloirock/core-js/tree/master/packages/core-js/proposals): `import "core-js/proposals/string-replace-all"`.
-- when using `useBuiltIns: "usage"` you have two different alternatives:
-  - set the [`shippedProposals`](#shippedproposals) option to `true`. This will enable polyfills and transforms for proposal which have already been shipped in browsers for a while.
-  - use `corejs: { version: "3.8", proposals: true }`. This will enable polyfilling of every proposal supported by `core-js@3.8`.
+```diff title="babel.config.json"
+  {
+    "presets": [
+-     ["@babel/preset-env", { "useBuiltIns": "usage", "corejs": "3.42" }]
++     "@babel/preset-env"
++   ],
++   "plugins": [
++     ["babel-plugin-polyfill-corejs3", { "method": "usage-global", "version": "3.42" }]
+    ]
+  }
+```
 
 ### `forceAllTransforms`
 
@@ -402,7 +235,7 @@ By default, only polyfills for stable ECMAScript features are injected: if you w
 <details>
   <summary><b>Example</b></summary>
 
-With Babel 7's [JavaScript config file](config-files#javascript) support, you can force all transforms to be run if env is set to `production`.
+With Babel 7's [JavaScript config file](config-files.md#supported-file-extensions) support, you can force all transforms to be run if env is set to `production`.
 
 ```js title="babel.config.js"
 module.exports = function(api) {
@@ -470,35 +303,28 @@ The [Browserslist environment](https://github.com/browserslist/browserslist#conf
 
 | Version | Changes |
 | --- | --- |
-| `v7.14.0` | Include private field brand checks |
-| `v7.12.0` | Include class static block and import assertions |
+| `v7.22.0` | Include import attributes |
+| `v7.18.0` | Include import assertions |
+| `v7.14.0` | Include class static block and private field brand checks |
 | `v7.10.0` | Include class properties and private methods |
 | `v7.9.0` | Include numeric separator |
 </details>
 
-Toggles enabling support for builtin/feature proposals that have shipped in browsers. If your target environments have native support for a feature proposal, its matching parser syntax plugin is enabled instead of performing any transform. Note that this _does not_ enable the same transformations as [`@babel/preset-stage-3`](preset-stage-3.md), since proposals can continue to change before landing in browsers.
+Toggles enabling support for builtin/feature proposals that have shipped in browsers. If your target environments have native support for a feature proposal, its matching parser syntax plugin is enabled instead of performing any transform.
 
-The following are currently supported:
-
-**Builtins** injected when using `useBuiltIns: "usage"`
-
-- [esnext.global-this](https://github.com/tc39/proposal-global) (only supported by `core-js@3`)
-- [esnext.string.match-all](https://github.com/tc39/proposal-string-matchall) (only supported by `core-js@3`)
-
-**Features**
-
-- [Class static block](https://github.com/tc39/proposal-class-static-block)
-- [Import assertions](https://github.com/tc39/proposal-import-assertions) (parsing only)
-- [Private field brand checks](https://github.com/tc39/proposal-private-fields-in-in)
+There are currently no proposals enabled by this option.
 
 **Materialized Features**
 These features were behind `shippedProposals` flag in older Babel versions. They are now generally available.
 
 - [class properties](https://github.com/tc39/proposal-class-fields)
+- [Class static block](https://github.com/tc39/proposal-class-static-block)
+- [Import attributes](https://github.com/tc39/proposal-import-attributes)
 - [numeric separator](https://github.com/tc39/proposal-numeric-separator)
+- [Private field brand checks](https://github.com/tc39/proposal-private-fields-in-in)
 - [private methods](https://github.com/tc39/proposal-private-methods)
 
-> You can read more about configuring preset options [here](https://babeljs.io/docs/en/presets#preset-options)
+> You can read more about configuring preset options [here](./presets.md#preset-options)
 
 ## Caveats
 

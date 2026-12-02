@@ -5,9 +5,13 @@ title: 插件
 
 通过在 [配置文件](config-files.md) 中应用插件（或 [预设](presets.md)），可以启用 Babel 的代码转换。
 
+<<<<<<< HEAD
 <div id="pluginpreset-paths"></div>
 
 ## 使用一个插件
+=======
+## Using a Plugin
+>>>>>>> fadc1a07c6777a5f29cc5e6969308ae6e155c7f2
 
 如果插件在 [npm](https://www.npmjs.com/search?q=babel-plugin) 中，你可以传入插件的名字，Babel 会检查它是否安装在 `node_modules` 中。这将被添加到 [plugins](options.md#plugins) 配置项，该选项接受一个数组。
 
@@ -37,7 +41,11 @@ Transform plugins will enable the corresponding syntax plugin so you don't have 
 
 ## 语法类插件
 
+<<<<<<< HEAD
 大多数语法可以通过 Babel 进行转译。在比较罕见的情况下（如果转译还没有实现，或者没有默认的实现方式），你可以使用 `@babel/plugin-syntax-bigint` 之类的插件来只允许 Babel **解析** 特定类型的语法。例如你希望 Babel 只执行代码分析或代码重构，以此来保留源代码。
+=======
+Most syntax is transformable by Babel. In rarer cases (if the transform isn't implemented yet, or there isn't a default way to do so), you can use plugins such as `@babel/plugin-syntax-module-blocks` to only allow Babel to **parse** specific types of syntax. Or you want to preserve the source code because you only want Babel to do code analysis or codemods.
+>>>>>>> fadc1a07c6777a5f29cc5e6969308ae6e155c7f2
 
 :::tip
 You don't need to specify the syntax plugin if the corresponding transform plugin is used already, since it enables it automatically.
