@@ -299,7 +299,7 @@ interface Iterable {
 ```
 
 :::info Support via polyfill
-In order to use Iterators you must include the Babel <a href="/docs/babel-polyfill">polyfill</a>.
+In order to use Iterators you must include a <a href="/docs/usage#polyfill">polyfill</a>.
 :::
 
 ### 生成器
@@ -343,8 +343,8 @@ interface Generator extends Iterator {
 }
 ```
 
-:::info Support via polyfill
-In order to use Generators you must include the Babel <a href="/docs/babel-polyfill">polyfill</a>.
+:::info No polyfill needed
+Since Babel 7.18.0, the runtime needed by compiled generators is inlined in the output, so you don't need to include a polyfill.
 :::
 
 ### Comprehensions
@@ -385,6 +385,11 @@ for(var c of "𠮷") {
 运行时行为由主机定义的默认加载器定义。
 隐含的异步模式--在所请求的模块可用并被处理之前不会执行任何代码。
 
+Static `import` declarations are hoisted. Moving an `import` below a statement
+does not make that statement run before the imported module's side effects.
+By default, Babel preserves this ordering when it transforms static imports
+to CommonJS `require()` calls.
+
 ```js title="JavaScript"
 // lib/math.js
 export function sum(x, y) {
@@ -422,7 +427,7 @@ console.log("e^π = " + exp(pi));
 :::info Module Formatters
 Babel can transpile ES2015 Modules to several different formats including
 Common.js, AMD, System, and UMD. You can even create your own. For more
-details see the <a href="/docs/plugins/">modules docs</a>.
+details see the [modules docs](./plugins-list.md#module-formats).
 :::
 
 ### 模块加载器
@@ -499,7 +504,7 @@ ws.add({ data: 42 });
 ```
 
 :::info Support via polyfill
-In order to support Maps, Sets, WeakMaps, and WeakSets in all environments you must include the Babel <a href="/docs/babel-polyfill">polyfill</a>.
+In order to support Maps, Sets, WeakMaps, and WeakSets in all environments you must include a <a href="/docs/usage#polyfill">polyfill</a>.
 :::
 
 ### 代理
@@ -606,7 +611,7 @@ c["key"] === undefined
 ```
 
 :::info Limited support via polyfill
-Limited support requires the Babel <a href="/docs/babel-polyfill">polyfill</a>. Due to language limitations, some features can't be transpiled or polyfilled. See core.js's <a href="https://github.com/zloirock/core-js#caveats-when-using-symbol-polyfill">caveats section</a> for more details.
+Limited support requires a <a href="/docs/usage#polyfill">polyfill</a>. Due to language limitations, some features can't be transpiled or polyfilled. See core.js's <a href="https://github.com/zloirock/core-js#caveats-when-using-symbol-polyfill">caveats section</a> for more details.
 :::
 
 ### 内置子类化
@@ -657,7 +662,7 @@ Object.assign(Point, { origin: new Point(0,0) })
 ```
 
 :::caution Limited support from polyfill
-Most of these APIs are supported by the Babel <a href="/docs/babel-polyfill">polyfill</a>. However, certain features are omitted for various reasons (e.g. <code>String.prototype.normalize</code> needs a lot of additional code to support). You can find more polyfills <a href="https://github.com/addyosmani/es6-tools#polyfills">here</a>.
+Most of these APIs are supported by <a href="https://github.com/zloirock/core-js">core-js</a>. However, certain features are omitted for various reasons (e.g. <code>String.prototype.normalize</code> needs a lot of additional code to support). You can find more polyfills <a href="https://github.com/addyosmani/es6-tools#polyfills">here</a>.
 :::
 
 ### 二进制和八进制字面量
@@ -696,7 +701,7 @@ var p = timeout(1000).then(() => {
 ```
 
 :::info Support via polyfill
-In order to support Promises you must include the Babel <a href="/docs/babel-polyfill">polyfill</a>.
+In order to support Promises you must include a <a href="/docs/usage#polyfill">polyfill</a>.
 :::
 
 ### 反射 API
@@ -721,7 +726,7 @@ instance.c; // 42
 ```
 
 :::info Support via polyfill
-In order to use the Reflect API you must include the Babel <a href="/docs/babel-polyfill">polyfill</a>.
+In order to use the Reflect API you must include a <a href="/docs/usage#polyfill">polyfill</a>.
 :::
 
 ### 尾调用

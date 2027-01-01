@@ -5,7 +5,7 @@ title: "@babel/cli"
 
 Babel comes with a built-in CLI which can be used to compile files from the command line.
 
-In addition, various entry point scripts live in the top-level package at `@babel/cli/bin`. There is a shell-executable utility script, `babel-external-helpers.js`, and the main Babel cli script, `babel.js`.
+The main Babel CLI script, `babel.js`, lives in the top-level package at `@babel/cli/bin`.
 
 ## Install
 
@@ -34,8 +34,8 @@ After that finishes installing, your `package.json` file should include:
 ```diff
 {
   "devDependencies": {
-+   "@babel/cli": "^7.0.0",
-+   "@babel/core": "^7.0.0"
++   "@babel/cli": "^8.0.0",
++   "@babel/core": "^8.0.0"
   }
 }
 ```
@@ -43,7 +43,7 @@ After that finishes installing, your `package.json` file should include:
 ## Usage
 
 :::note
-Please install `@babel/cli` and `@babel/core` first before `npx babel`, otherwise `npx` will install out-of-dated `babel` 6.x. Other than [npx](https://medium.com/@maybekatz/introducing-npx-an-npm-package-runner-55f7d4bd282b), you can also drop it inside of an [npm run script](https://docs.npmjs.com/cli/run-script) or you may instead execute with the relative path instead. `./node_modules/.bin/babel`
+Please install `@babel/cli` and `@babel/core` first before `npx babel`, otherwise `npx` will install out-of-dated `babel` 6.x. Other than [npx](https://medium.com/@maybekatz/introducing-npx-an-npm-package-runner-55f7d4bd282b), you can also drop it inside of an [npm run script](https://docs.npmjs.com/cli/commands/npm-run/) or you may instead execute with the relative path instead. `./node_modules/.bin/babel`
 :::
 
 ```sh title="Shell"
@@ -80,7 +80,7 @@ npx babel script.js --watch --out-file script-compiled.js
 ### Compile with Source Maps
 
 :::note
-Since v7.19.3, if this parameter is not specified, `@babel/cli` will follow the [configuration files](https://babeljs.io/docs/en/config-files).
+Since v7.19.3, if this parameter is not specified, `@babel/cli` will follow the [configuration files](./config-files.md).
 :::
 
 If you would then like to add a **source map file** you can use
@@ -145,6 +145,7 @@ If you don't want to copy ignored JavaScript files:
 | --- | --- |
 | v7.8.0 | Added `--copy-ignored` |
 | v7.8.4 | Change `copyeIgnored` option default to `true`, it can be disabled by `--no-copy-ignored` |
+
 </details>
 
 ```sh title="Shell"
@@ -212,6 +213,25 @@ npx babel src-with-mjs-and-cjs --out-dir lib --keep-file-extension
 ```
 
 Note that `--keep-file-extension` and `--out-file-extension` cannot be used together.
+
+### Output levels
+
+<details>
+  <summary>History</summary>
+
+| Version | Changes |
+| --- | --- |
+| v7.7.0 | Added `--silent` |
+
+</details>
+
+```sh title="Shell"
+# Log everything to stdout
+npx babel script.js --out-file script-compiled.js --verbose
+
+# Mute the "Successfully compiled..." log
+npx babel script.js --out-file script-compiled.js --silent
+```
 
 ### Advanced Usage
 
