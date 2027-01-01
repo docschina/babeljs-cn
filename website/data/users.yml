@@ -716,3 +716,18 @@
 - name: Techjobs.be
   url: https://techjobs.be/
   logo: techjobsbe.svg
+- name: Authier
+  url: https://www.authier.pm/
+  logo: authier.svg
+- name: Wordfully
+  url: https://wordfully.ai/
+  logo: wordfully.svg
+- name: FrontendAtlas
+  url: https://frontendatlas.com/
+  logo: frontendatlas.svg
+- name: Online Solitaire
+  url: https://online-solitaire.com/
+  logo: onlinesolitaire.svg
+- name: World of Card Games
+  url: https://worldofcardgames.com/
+  logo: worldofcardgames.svg

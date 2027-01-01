@@ -101,7 +101,11 @@ Consider migrating to the top level [`setPublicClassFields`](assumptions.md#setp
 }
 ```
 
+<<<<<<< HEAD
 有关使用其中任何一种结果的解释，请参考 [Definition vs. Assignment](http://2ality.com/2012/08/property-definition-assignment.html) (第 5 部分为总结)
+=======
+For an explanation of the consequences of using either, see [Definition vs. Assignment](https://web.archive.org/web/20260314172512/https://2ality.com/2012/08/property-definition-assignment.html) (TL;DR in Part 5)
+>>>>>>> 38a9d9bc5aeb74fa278d94be74c497a9dd5d558a
 
 #### 示例
 
@@ -162,7 +166,7 @@ Bork.b = void 0;
 ```
 
 :::tip
-You can read more about configuring plugin options [here](https://babeljs.io/docs/en/plugins#plugin-options)
+You can read more about configuring plugin options [here](./plugins.md#plugin-options)
 :::
 
 ## 参考
